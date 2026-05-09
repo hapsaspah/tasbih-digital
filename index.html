@@ -1,0 +1,131 @@
+<html>
+  <head>
+    <title>tasbih digital</title>
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #FFB6C1, #FFC0CB);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        color: #8B4513;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .header h2 {
+        font-size: 2em;
+        color: #FF69B4;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      }
+      .content {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+      .text {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+        color: #FF1493;
+      }
+      .number {
+        font-size: 3em;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #DC143C;
+      }
+      button {
+        background: #FF69B4;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1.2em;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background: #FF1493;
+      }
+      /* Animasi love: heartbeat pada angka saat diklik */
+      .number {
+        animation: none;
+      }
+      .number.animate {
+        animation: heartbeat 0.6s ease-in-out;
+      }
+      @keyframes heartbeat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+      }
+      /* Floating hearts animation */
+      .heart {
+        position: absolute;
+        color: #FF69B4;
+        font-size: 2em;
+        animation: float 2s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h2>tasbih digital</h2>
+    </div>
+    <div class="content">
+      <div class="text" id="text">subhanallah</div>
+      <div class="number" id="number">0</div>
+      <button onclick="tekan()">klik</button>
+    </div>
+  </body>
+  <script>
+    let angka = 0
+    let tipe = 1;
+    function tekan() {
+        angka = angka + 1
+
+        if (angka === 33) {
+            angka = 3;
+
+            tipe = tipe + 1;
+            if(tipe === 4) {
+                tipe =  1;
+            }
+        }
+
+        document.getElementById('number').innerHTML = angka;
+        // Tambahkan animasi heartbeat pada angka
+        const numberEl = document.getElementById('number');
+        numberEl.classList.add('animate');
+        setTimeout(() => numberEl.classList.remove('animate'), 600);
+
+        // Tambahkan floating heart
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + '%';
+        document.body.appendChild(heart);
+        setTimeout(() => document.body.removeChild(heart), 2000);
+
+        if(tipe === 1) {
+        document.getElementById('text').innerHTML = 'subhanallah'
+        }
+         else if (tipe === 2) {
+         document.getElementById('text').innerHTML = 'alhamdulillah'
+         }
+         else if (tipe === 3) {
+         document.getElementById('text').innerHTML = 'allahu akbar'
+         }
+        }
+  </script>
+</html>
