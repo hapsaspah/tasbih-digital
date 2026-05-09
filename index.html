@@ -28,6 +28,12 @@
         border-radius: 20px;
         box-shadow: 0 4px 8px rgba(0,0,0,0.1);
       }
+      .session {
+        font-size: 1.2em;
+        margin-bottom: 10px;
+        color: #C71585;
+        font-weight: bold;
+      }
       .text {
         font-size: 1.5em;
         margin-bottom: 10px;
@@ -83,6 +89,7 @@
       <h2>tasbih digital</h2>
     </div>
     <div class="content">
+      <div class="session" id="session">Sesi ke-1</div>
       <div class="text" id="text">subhanallah</div>
       <div class="number" id="number">0</div>
       <button onclick="tekan()">klik</button>
@@ -91,19 +98,25 @@
   <script>
     let angka = 0
     let tipe = 1;
+    let sesi = 1;
     function tekan() {
         angka = angka + 1
 
-        if (angka === 33) {
-            angka = 3;
+        if (angka > 33) {
+            angka = 1;
 
             tipe = tipe + 1;
-            if(tipe === 4) {
-                tipe =  1;
+            if (tipe === 4) {
+                tipe = 1;
+                sesi = sesi + 1;
+                if (sesi === 5) {
+                    sesi = 1;
+                }
             }
         }
 
         document.getElementById('number').innerHTML = angka;
+        document.getElementById('session').innerHTML = 'Sesi ke-' + sesi;
         // Tambahkan animasi heartbeat pada angka
         const numberEl = document.getElementById('number');
         numberEl.classList.add('animate');
@@ -117,15 +130,19 @@
         document.body.appendChild(heart);
         setTimeout(() => document.body.removeChild(heart), 2000);
 
-        if(tipe === 1) {
-        document.getElementById('text').innerHTML = 'subhanallah'
+        if (tipe === 1) {
+            document.getElementById('text').innerHTML = 'subhanallah';
+        } else if (tipe === 2) {
+            document.getElementById('text').innerHTML = 'alhamdulillah';
+        } else if (tipe === 3) {
+            document.getElementById('text').innerHTML = 'allahu akbar';
         }
-         else if (tipe === 2) {
-         document.getElementById('text').innerHTML = 'alhamdulillah'
-         }
-         else if (tipe === 3) {
-         document.getElementById('text').innerHTML = 'allahu akbar'
-         }
-        }
-  </script>
+    }
+    document.addEventListener('keydown', function(event){
+      if (event.code === "space") {
+        event.preventDefault(); 
+        tekan();     
+      }
+    });
+  </script> 
 </html>
